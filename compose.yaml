@@ -1,0 +1,19 @@
+services:
+  inventory:
+    build: .
+    command: desk.Inventory
+    environment: {DATA_DIR: /data}
+    volumes: ["inventory-data:/data"]
+  orders:
+    build: .
+    command: desk.Orders
+    environment: {DATA_DIR: /data, INVENTORY_URL: "http://inventory:8081"}
+    volumes: ["order-data:/data"]
+  ui:
+    build: ./ui
+    ports: ["127.0.0.1:8083:80"]
+    depends_on: [orders, inventory]
+volumes:
+  inventory-data:
+  order-data:
+
